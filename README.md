@@ -10,10 +10,9 @@ NexBuy es una aplicación eCommerce completa desarrollada en Flutter que permite
 
 ## Video Demostrativo
 
-<video width="100%" controls>
-  <source src="docs/Grabación de pantalla 2025-12-22 a la(s) 7.46.04 a.m..mov" type="video/quicktime">
-  Tu navegador no soporta la reproducción de videos. Puedes descargar el video [aquí](docs/Grabación%20de%20pantalla%202025-12-22%20a%20la(s)%207.46.04%20a.m..mov).
-</video>
+> **Nota**: GitHub no reproduce videos directamente desde el repositorio. Para ver el video, puedes:
+> - 📥 [Descargar el video aquí](docs/Grabación%20de%20pantalla%202025-12-22%20a%20la(s)%207.46.04%20a.m..mov)
+> - 🎬 Subir el video a YouTube o Vimeo y embebarlo aquí (recomendado para mejor visualización)
 
 ## Características Principales
 
