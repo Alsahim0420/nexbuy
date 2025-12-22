@@ -31,7 +31,19 @@ import '../../presentation/bloc/cart/cart_bloc.dart';
 
 final sl = GetIt.instance;
 
+/// Resetea el contenedor de inyección de dependencias
+/// Útil para tests de integración
+Future<void> reset() async {
+  if (sl.isRegistered<ProductBloc>()) {
+    await sl.reset();
+  }
+}
+
 Future<void> init() async {
+  // Resetear si ya está inicializado (útil para tests)
+  if (sl.isRegistered<ProductBloc>()) {
+    await reset();
+  }
   //! Features - Product
   // Bloc
   sl.registerFactory(
