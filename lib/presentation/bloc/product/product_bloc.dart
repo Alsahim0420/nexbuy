@@ -92,12 +92,13 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     FilterByCategory event,
     Emitter<ProductState> emit,
   ) async {
+    final currentState = state;
     if (event.category == null || event.category!.isEmpty) {
       final result = await getAllProducts(const NoParams());
       result.fold((failure) => emit(ProductError(failure.message)), (products) {
-        if (state is ProductLoaded) {
+        if (currentState is ProductLoaded) {
           emit(
-            (state as ProductLoaded).copyWith(
+            currentState.copyWith(
               products: products,
               selectedCategory: null,
             ),
@@ -109,9 +110,9 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
         GetProductsByCategoryParams(event.category!),
       );
       result.fold((failure) => emit(ProductError(failure.message)), (products) {
-        if (state is ProductLoaded) {
+        if (currentState is ProductLoaded) {
           emit(
-            (state as ProductLoaded).copyWith(
+            currentState.copyWith(
               products: products,
               selectedCategory: event.category,
             ),
@@ -125,11 +126,12 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     SearchProducts event,
     Emitter<ProductState> emit,
   ) async {
+    final currentState = state;
     if (event.query.isEmpty) {
       final result = await getAllProducts(const NoParams());
       result.fold((failure) => emit(ProductError(failure.message)), (products) {
-        if (state is ProductLoaded) {
-          emit((state as ProductLoaded).copyWith(products: products));
+        if (currentState is ProductLoaded) {
+          emit(currentState.copyWith(products: products));
         }
       });
     } else {
