@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nexbuy/presentation/bloc/auth/auth_event.dart';
 import 'package:nexbuy/presentation/bloc/cart/cart_event.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import 'core/injection/injection_container.dart' as di;
 import 'presentation/bloc/product/product_bloc.dart';
 import 'presentation/bloc/auth/auth_bloc.dart';
@@ -43,7 +42,10 @@ class NexBuyApp extends StatelessWidget {
       child: MaterialApp.router(
         title: 'NexBuy - E-Commerce',
         debugShowCheckedModeBanner: false,
-        theme: DesignTheme.lightTheme,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+          useMaterial3: true,
+        ),
         routerConfig: AppRouter.getRouter(),
       ),
     );

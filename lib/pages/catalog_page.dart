@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../presentation/bloc/product/product_bloc.dart';
 import '../presentation/bloc/product/product_event.dart';
 import '../presentation/bloc/product/product_state.dart';
@@ -36,26 +35,23 @@ class _CatalogPageState extends State<CatalogPage> {
                 : 0;
 
             return Scaffold(
-              body: SafeArea(
-                bottom: false,
-                child: BaseLayout(
-                  header: AppHeader(
-                    title: 'Catálogo',
-                    leading: IconButton(
-                      icon: Icon(Icons.arrow_back),
-                      onPressed: () => context.go('/home'),
+              appBar: AppBar(
+                title: const Text('Catálogo'),
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => context.go('/home'),
+                ),
+                actions: [
+                  IconButton(
+                    icon: Badge(
+                      label: Text(cartItemCount.toString()),
+                      child: const Icon(Icons.shopping_cart),
                     ),
-                    actions: [
-                      IconButton(
-                        icon: TextButtonAtom(
-                          label: cartItemCount.toString(),
-                          icon: Icons.shopping_cart,
-                        ),
-                        onPressed: () => context.go('/cart'),
-                      ),
-                    ],
+                    onPressed: () => context.go('/cart'),
                   ),
-                  body: LayoutBuilder(
+                ],
+              ),
+              body: LayoutBuilder(
                     builder: (context, constraints) {
                       final isDesktop = constraints.maxWidth > 1200;
                       final crossAxisCount = isDesktop
@@ -75,9 +71,12 @@ class _CatalogPageState extends State<CatalogPage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Heading(
-                                      text: 'Categorías',
-                                      level: HeadingLevel.h3,
+                                    const Text(
+                                      'Categorías',
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                     const SizedBox(height: 16),
                                     _buildCategoryFilter(
@@ -97,18 +96,37 @@ class _CatalogPageState extends State<CatalogPage> {
                                   )
                                 : productState is ProductError
                                 ? Center(
-                                    child: Alert(
-                                      title: 'Error',
-                                      message: productState.message,
-                                      variant: AlertVariant.error,
+                                    child: Card(
+                                      color: Colors.red[50],
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            const Text(
+                                              'Error',
+                                              style: TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.red,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Text(
+                                              productState.message,
+                                              style: const TextStyle(fontSize: 14),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   )
                                 : productState is ProductLoaded &&
                                       productState.products.isEmpty
-                                ? Center(
-                                    child: BodyText(
-                                      text: 'No hay productos disponibles',
-                                      size: BodyTextSize.medium,
+                                ? const Center(
+                                    child: Text(
+                                      'No hay productos disponibles',
+                                      style: TextStyle(fontSize: 16),
                                     ),
                                   )
                                 : productState is ProductLoaded
@@ -163,8 +181,6 @@ class _CatalogPageState extends State<CatalogPage> {
                       );
                     },
                   ),
-                ),
-              ),
             );
           },
         );
@@ -181,10 +197,10 @@ class _CatalogPageState extends State<CatalogPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (!isDesktop)
-          TextButtonAtom(
-            label: 'Todas las categorías',
+          TextButton(
             onPressed: () =>
                 context.read<ProductBloc>().add(const FilterByCategory(null)),
+            child: const Text('Todas las categorías'),
           ),
         ...productState.categories.map((category) {
           final isSelected = productState.selectedCategory == category;
@@ -193,17 +209,17 @@ class _CatalogPageState extends State<CatalogPage> {
             child: SizedBox(
               width: double.infinity,
               child: isSelected
-                  ? PrimaryButton(
-                      label: category,
+                  ? ElevatedButton(
                       onPressed: () => context.read<ProductBloc>().add(
                         const FilterByCategory(null),
                       ),
+                      child: Text(category),
                     )
-                  : SecondaryButton(
-                      label: category,
+                  : OutlinedButton(
                       onPressed: () => context.read<ProductBloc>().add(
                         FilterByCategory(category),
                       ),
+                      child: Text(category),
                     ),
             ),
           );

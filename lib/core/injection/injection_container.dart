@@ -1,5 +1,5 @@
 import 'package:get_it/get_it.dart';
-import 'package:storely/storely.dart' as storely;
+import 'package:http/http.dart' as http;
 import '../../data/datasources/product_remote_data_source.dart';
 import '../../data/datasources/auth_local_data_source.dart';
 import '../../data/datasources/cart_local_data_source.dart';
@@ -122,5 +122,5 @@ Future<void> init() async {
   );
 
   //! External
-  sl.registerLazySingleton(() => storely.StorelyClient());
+  sl.registerLazySingleton(() => http.Client());
 }

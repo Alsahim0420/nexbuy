@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../presentation/bloc/product/product_bloc.dart';
 import '../presentation/bloc/product/product_event.dart';
 import '../presentation/bloc/product/product_state.dart';
@@ -53,28 +52,25 @@ class _HomePageState extends State<HomePage> {
                 final isAuthenticated = authState is Authenticated;
 
                 return Scaffold(
-                  body: SafeArea(
-                    bottom: false,
-                    child: BaseLayout(
-                      header: AppHeader(
-                        title: 'NexBuy',
-                        actions: [
-                          IconButton(
-                            icon: TextButtonAtom(
-                              label: cartItemCount.toString(),
-                              icon: Icons.shopping_cart,
-                            ),
-                            onPressed: () => context.go('/cart'),
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              isAuthenticated ? Icons.person : Icons.login,
-                            ),
-                            onPressed: () {},
-                          ),
-                        ],
+                  appBar: AppBar(
+                    title: const Text('NexBuy'),
+                    actions: [
+                      IconButton(
+                        icon: Badge(
+                          label: Text(cartItemCount.toString()),
+                          child: const Icon(Icons.shopping_cart),
+                        ),
+                        onPressed: () => context.go('/cart'),
                       ),
-                      body: LayoutBuilder(
+                      IconButton(
+                        icon: Icon(
+                          isAuthenticated ? Icons.person : Icons.login,
+                        ),
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                  body: LayoutBuilder(
                         builder: (context, constraints) {
                           final isDesktop = constraints.maxWidth > 1200;
                           final crossAxisCount = isDesktop
@@ -88,13 +84,34 @@ class _HomePageState extends State<HomePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 // Banner de bienvenida
-                                SimpleCard(
-                                  title: '¡Bienvenido a NexBuy!',
-                                  subtitle: 'Tu tienda en línea favorita',
-                                  content: BodyText(
-                                    text:
-                                        'Descubre productos increíbles con las mejores ofertas',
-                                    size: BodyTextSize.medium,
+                                Card(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          '¡Bienvenido a NexBuy!',
+                                          style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        const Text(
+                                          'Tu tienda en línea favorita',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            color: Colors.grey,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 8),
+                                        const Text(
+                                          'Descubre productos increíbles con las mejores ofertas',
+                                          style: TextStyle(fontSize: 14),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
 
@@ -106,17 +123,17 @@ class _HomePageState extends State<HomePage> {
                                       MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Expanded(
-                                      child: PrimaryButton(
-                                        label: 'Ver Catálogo',
-                                        icon: Icons.shopping_bag,
+                                      child: ElevatedButton.icon(
+                                        icon: const Icon(Icons.shopping_bag),
+                                        label: const Text('Ver Catálogo'),
                                         onPressed: () => context.go('/catalog'),
                                       ),
                                     ),
                                     const SizedBox(width: 16),
                                     Expanded(
-                                      child: SecondaryButton(
-                                        label: 'Buscar',
-                                        icon: Icons.search,
+                                      child: OutlinedButton.icon(
+                                        icon: const Icon(Icons.search),
+                                        label: const Text('Buscar'),
                                         onPressed: () => context.go('/search'),
                                       ),
                                     ),
@@ -125,9 +142,12 @@ class _HomePageState extends State<HomePage> {
                                 const SizedBox(height: 20),
 
                                 // Productos destacados
-                                Heading(
-                                  text: 'Productos Destacados',
-                                  level: HeadingLevel.h2,
+                                const Text(
+                                  'Productos Destacados',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                                 const SizedBox(height: 16),
 
@@ -139,14 +159,14 @@ class _HomePageState extends State<HomePage> {
                                     ? Center(
                                         child: Column(
                                           children: [
-                                            BodyText(
-                                              text: 'Error al cargar productos',
-                                              size: BodyTextSize.medium,
+                                            const Text(
+                                              'Error al cargar productos',
+                                              style: TextStyle(fontSize: 16),
                                             ),
                                             const SizedBox(height: 8),
-                                            SecondaryButton(
-                                              label: 'Reintentar',
-                                              icon: Icons.refresh,
+                                            OutlinedButton.icon(
+                                              icon: const Icon(Icons.refresh),
+                                              label: const Text('Reintentar'),
                                               onPressed: () {
                                                 context.read<ProductBloc>().add(
                                                   const LoadFeaturedProducts(
@@ -159,10 +179,10 @@ class _HomePageState extends State<HomePage> {
                                         ),
                                       )
                                     : featuredProducts.isEmpty
-                                    ? Center(
-                                        child: BodyText(
-                                          text: 'No hay productos disponibles',
-                                          size: BodyTextSize.medium,
+                                    ? const Center(
+                                        child: Text(
+                                          'No hay productos disponibles',
+                                          style: TextStyle(fontSize: 16),
                                         ),
                                       )
                                     : GridView.builder(
@@ -191,8 +211,6 @@ class _HomePageState extends State<HomePage> {
                           );
                         },
                       ),
-                    ),
-                  ),
                 );
               },
             );
