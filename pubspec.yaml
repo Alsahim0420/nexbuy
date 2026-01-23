@@ -35,18 +35,6 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   
-  # Design System
-  pablito_ds:
-    git:
-      url: https://github.com/Alsahim0420/Pablito_ds.git
-      ref: main
-  
-  # Store Service
-  storely:
-    git:
-      url: https://github.com/Alsahim0420/storely.git
-      ref: main
-  
   # State Management - BLoC
   flutter_bloc: ^8.1.6
   equatable: ^2.0.5
@@ -60,6 +48,8 @@ dependencies:
   # Functional Programming
   dartz: ^0.10.1
   
+  # HTTP Client
+  http: ^1.2.0
 
 dev_dependencies:
   flutter_test:

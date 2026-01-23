@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../presentation/bloc/cart/cart_bloc.dart';
 import '../presentation/bloc/cart/cart_event.dart';
 import '../presentation/bloc/cart/cart_state.dart';
@@ -20,38 +19,36 @@ class CartPage extends StatelessWidget {
 
         if (!isAuthenticated) {
           return Scaffold(
-            body: SafeArea(
-              bottom: false,
-              child: BaseLayout(
-                header: AppHeader(title: 'Carrito'),
-                body: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.shopping_cart_outlined,
-                        size: 64,
-                        color: Colors.grey,
-                      ),
-                      const SizedBox(height: 16),
-                      Heading(
-                        text: 'Debes iniciar sesión',
-                        level: HeadingLevel.h3,
-                      ),
-                      const SizedBox(height: 8),
-                      BodyText(
-                        text: 'Inicia sesión para ver tu carrito de compras',
-                        size: BodyTextSize.medium,
-                      ),
-                      const SizedBox(height: 24),
-                      PrimaryButton(
-                        label: 'Iniciar Sesión',
-                        icon: Icons.login,
-                        onPressed: () => context.go('/login'),
-                      ),
-                    ],
+            appBar: AppBar(title: const Text('Carrito')),
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 64,
+                    color: Colors.grey,
                   ),
-                ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Debes iniciar sesión',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Inicia sesión para ver tu carrito de compras',
+                    style: TextStyle(fontSize: 16),
+                  ),
+                  const SizedBox(height: 24),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.login),
+                    label: const Text('Iniciar Sesión'),
+                    onPressed: () => context.go('/login'),
+                  ),
+                ],
               ),
             ),
           );
@@ -61,20 +58,16 @@ class CartPage extends StatelessWidget {
           builder: (context, cartState) {
             if (cartState is CartLoaded) {
               return Scaffold(
-                body: SafeArea(
-                  bottom: false,
-                  child: BaseLayout(
-                    header: AppHeader(
-                      title: 'Carrito de Compras',
-                      leading: IconButton(
-                        icon: Icon(Icons.arrow_back),
-                        onPressed: () => context.go('/home'),
-                      ),
-                      actions: [
-                        if (cartState.items.isNotEmpty)
-                          TextButtonAtom(
-                            label: 'Limpiar',
-                            onPressed: () {
+                appBar: AppBar(
+                  title: const Text('Carrito de Compras'),
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    onPressed: () => context.go('/home'),
+                  ),
+                  actions: [
+                    if (cartState.items.isNotEmpty)
+                      TextButton(
+                        onPressed: () {
                               showDialog(
                                 context: context,
                                 builder: (context) => AlertDialog(
@@ -100,10 +93,11 @@ class CartPage extends StatelessWidget {
                                 ),
                               );
                             },
-                          ),
-                      ],
-                    ),
-                    body: LayoutBuilder(
+                        child: const Text('Limpiar'),
+                      ),
+                  ],
+                ),
+                body: LayoutBuilder(
                       builder: (context, constraints) {
                         final isDesktop = constraints.maxWidth > 1200;
                         final padding = isDesktop ? 32.0 : 16.0;
@@ -119,20 +113,22 @@ class CartPage extends StatelessWidget {
                                   color: Colors.grey,
                                 ),
                                 const SizedBox(height: 16),
-                                Heading(
-                                  text: 'Tu carrito está vacío',
-                                  level: HeadingLevel.h3,
+                                const Text(
+                                  'Tu carrito está vacío',
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                                 const SizedBox(height: 8),
-                                BodyText(
-                                  text:
-                                      'Agrega productos para comenzar a comprar',
-                                  size: BodyTextSize.medium,
+                                const Text(
+                                  'Agrega productos para comenzar a comprar',
+                                  style: TextStyle(fontSize: 16),
                                 ),
                                 const SizedBox(height: 24),
-                                PrimaryButton(
-                                  label: 'Explorar Productos',
-                                  icon: Icons.shopping_bag,
+                                ElevatedButton.icon(
+                                  icon: const Icon(Icons.shopping_bag),
+                                  label: const Text('Explorar Productos'),
                                   onPressed: () => context.go('/catalog'),
                                 ),
                               ],
@@ -167,19 +163,42 @@ class CartPage extends StatelessWidget {
                         );
                       },
                     ),
+              );
+            } else if (cartState is CartError) {
+              return Scaffold(
+                appBar: AppBar(title: const Text('Carrito')),
+                body: Center(
+                  child: Card(
+                    color: Colors.red[50],
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text(
+                            'Error',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.red,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            cartState.message,
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               );
-            } else if (cartState is CartError) {
-              return Center(
-                child: Alert(
-                  title: 'Error',
-                  message: cartState.message,
-                  variant: AlertVariant.error,
-                ),
-              );
             } else {
-              return const Center(child: CircularProgressIndicator());
+              return Scaffold(
+                appBar: AppBar(title: const Text('Carrito')),
+                body: const Center(child: CircularProgressIndicator()),
+              );
             }
           },
         );
@@ -191,9 +210,12 @@ class CartPage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Heading(
-          text: 'Productos (${cartState.itemCount})',
-          level: HeadingLevel.h2,
+        Text(
+          'Productos (${cartState.itemCount})',
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         const SizedBox(height: 16),
         ...cartState.items.map(
@@ -207,66 +229,91 @@ class CartPage extends StatelessWidget {
   }
 
   Widget _buildSummary(CartLoaded cartState, BuildContext context) {
-    return SimpleCard(
-      title: 'Resumen del Pedido',
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              BodyText(text: 'Subtotal', size: BodyTextSize.medium),
-              BodyText(
-                text: '\$${cartState.total.toStringAsFixed(2)}',
-                size: BodyTextSize.medium,
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const Text(
+              'Resumen del Pedido',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              BodyText(text: 'Total de productos', size: BodyTextSize.medium),
-              BodyText(
-                text: '${cartState.itemCount}',
-                size: BodyTextSize.medium,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          const DividerAtom(),
-          const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Heading(text: 'Total', level: HeadingLevel.h3),
-              Heading(
-                text: '\$${cartState.total.toStringAsFixed(2)}',
-                level: HeadingLevel.h3,
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          PrimaryButton(
-            label: 'Proceder al Pago',
-            icon: Icons.payment,
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'Funcionalidad de pago no implementada en este prototipo',
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Subtotal', style: TextStyle(fontSize: 16)),
+                Text(
+                  '\$${cartState.total.toStringAsFixed(2)}',
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('Total de productos', style: TextStyle(fontSize: 16)),
+                Text(
+                  '${cartState.itemCount}',
+                  style: const TextStyle(fontSize: 16),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const Divider(),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Total',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          SecondaryButton(
-            label: 'Seguir Comprando',
-            icon: Icons.arrow_back,
-            onPressed: () => context.go('/catalog'),
-          ),
-        ],
+                Text(
+                  '\$${cartState.total.toStringAsFixed(2)}',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            ElevatedButton.icon(
+              icon: const Icon(Icons.payment),
+              label: const Text('Proceder al Pago'),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text(
+                      'Funcionalidad de pago no implementada en este prototipo',
+                    ),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              icon: const Icon(Icons.arrow_back),
+              label: const Text('Seguir Comprando'),
+              onPressed: () => context.go('/catalog'),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

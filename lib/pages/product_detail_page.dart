@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../presentation/bloc/product/product_bloc.dart';
 import '../presentation/bloc/product/product_event.dart';
 import '../presentation/bloc/product/product_state.dart';
@@ -61,17 +60,14 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: BaseLayout(
-          header: AppHeader(
-            title: 'Detalle del Producto',
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () => context.go('/home'),
-            ),
-          ),
-          body: BlocBuilder<ProductBloc, ProductState>(
+      appBar: AppBar(
+        title: const Text('Detalle del Producto'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go('/home'),
+        ),
+      ),
+      body: BlocBuilder<ProductBloc, ProductState>(
             builder: (context, state) {
               if (state is ProductLoading) {
                 return const Center(child: CircularProgressIndicator());
@@ -79,10 +75,29 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
 
               if (state is ProductError) {
                 return Center(
-                  child: Alert(
-                    title: 'Error',
-                    message: state.message,
-                    variant: AlertVariant.error,
+                  child: Card(
+                    color: Colors.red[50],
+                    child: Padding(
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Text(
+                            'Error',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.red,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            state.message,
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 );
               }
@@ -119,15 +134,13 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               }
 
               return const Center(
-                child: BodyText(
-                  text: 'Producto no encontrado',
-                  size: BodyTextSize.medium,
+                child: Text(
+                  'Producto no encontrado',
+                  style: TextStyle(fontSize: 16),
                 ),
               );
             },
           ),
-        ),
-      ),
     );
   }
 
@@ -138,7 +151,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         maxHeight: isDesktop ? 600 : 400,
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(DesignTokens.radiusLG),
+        borderRadius: BorderRadius.circular(12),
         child: Image.network(
           product.image,
           fit: BoxFit.contain,
@@ -158,48 +171,75 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Categoría
-        BadgeAtom(label: product.category, variant: BadgeVariant.info),
+        Chip(
+          label: Text(product.category),
+          backgroundColor: Colors.blue[100],
+        ),
         const SizedBox(height: 16),
 
         // Título
-        Heading(text: product.title, level: HeadingLevel.h1),
+        Text(
+          product.title,
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         const SizedBox(height: 16),
 
         // Precio y Rating
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Heading(
-              text: '\$${product.price.toStringAsFixed(2)}',
-              level: HeadingLevel.h2,
+            Text(
+              '\$${product.price.toStringAsFixed(2)}',
+              style: const TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+                color: Colors.blue,
+              ),
             ),
             Row(
               children: [
                 const Icon(Icons.star, color: Colors.amber, size: 24),
                 const SizedBox(width: 8),
-                BodyText(
-                  text:
-                      '${product.rating.rate.toStringAsFixed(1)} (${product.rating.count} reseñas)',
-                  size: BodyTextSize.medium,
+                Text(
+                  '${product.rating.rate.toStringAsFixed(1)} (${product.rating.count} reseñas)',
+                  style: const TextStyle(fontSize: 16),
                 ),
               ],
             ),
           ],
         ),
         const SizedBox(height: 24),
-        const DividerAtom(),
+        const Divider(),
         const SizedBox(height: 24),
 
         // Descripción
-        Heading(text: 'Descripción', level: HeadingLevel.h3),
+        const Text(
+          'Descripción',
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         const SizedBox(height: 12),
-        BodyText(text: product.description, size: BodyTextSize.medium),
+        Text(
+          product.description,
+          style: const TextStyle(fontSize: 16),
+        ),
         const SizedBox(height: 32),
 
         // Cantidad y agregar al carrito
         Row(
           children: [
-            Heading(text: 'Cantidad:', level: HeadingLevel.h4),
+            const Text(
+              'Cantidad:',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
             const SizedBox(width: 16),
             IconButton(
               icon: const Icon(Icons.remove),
@@ -209,9 +249,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             ),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: BodyText(
-                text: _quantity.toString(),
-                size: BodyTextSize.large,
+              child: Text(
+                _quantity.toString(),
+                style: const TextStyle(fontSize: 18),
               ),
             ),
             IconButton(
@@ -223,18 +263,24 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
         const SizedBox(height: 24),
 
         // Botón agregar al carrito
-        PrimaryButton(
-          label: 'Agregar al Carrito',
-          icon: Icons.shopping_cart,
+        ElevatedButton.icon(
+          icon: const Icon(Icons.shopping_cart),
+          label: const Text('Agregar al Carrito'),
           onPressed: () => _addToCart(product),
+          style: ElevatedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
         ),
         const SizedBox(height: 16),
 
         // Botón ver carrito
-        SecondaryButton(
-          label: 'Ver Carrito',
-          icon: Icons.shopping_bag,
+        OutlinedButton.icon(
+          icon: const Icon(Icons.shopping_bag),
+          label: const Text('Ver Carrito'),
           onPressed: () => context.go('/cart'),
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
         ),
       ],
     );

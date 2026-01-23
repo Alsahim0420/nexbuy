@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../presentation/bloc/product/product_bloc.dart';
 import '../presentation/bloc/product/product_event.dart';
 import '../presentation/bloc/product/product_state.dart';
@@ -47,17 +46,14 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: BaseLayout(
-          header: AppHeader(
-            title: 'Buscar Productos',
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back),
-              onPressed: () => context.go('/home'),
-            ),
-          ),
-          body: LayoutBuilder(
+      appBar: AppBar(
+        title: const Text('Buscar Productos'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go('/home'),
+        ),
+      ),
+      body: LayoutBuilder(
             builder: (context, constraints) {
               final isDesktop = constraints.maxWidth > 1200;
               final crossAxisCount = isDesktop
@@ -74,9 +70,7 @@ class _SearchPageState extends State<SearchPage> {
                     Container(
                       decoration: BoxDecoration(
                         color: Colors.grey[100],
-                        borderRadius: BorderRadius.circular(
-                          DesignTokens.radiusMD,
-                        ),
+                        borderRadius: BorderRadius.circular(8),
                       ),
                       child: TextField(
                         controller: _searchController,
@@ -105,10 +99,9 @@ class _SearchPageState extends State<SearchPage> {
                                   color: Colors.grey,
                                 ),
                                 const SizedBox(height: 16),
-                                BodyText(
-                                  text:
-                                      'Ingresa un término de búsqueda para comenzar',
-                                  size: BodyTextSize.medium,
+                                const Text(
+                                  'Ingresa un término de búsqueda para comenzar',
+                                  style: TextStyle(fontSize: 16),
                                 ),
                               ],
                             ),
@@ -123,10 +116,29 @@ class _SearchPageState extends State<SearchPage> {
 
                         if (state is ProductError) {
                           return Center(
-                            child: Alert(
-                              title: 'Error',
-                              message: state.message,
-                              variant: AlertVariant.error,
+                            child: Card(
+                              color: Colors.red[50],
+                              child: Padding(
+                                padding: const EdgeInsets.all(16.0),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Text(
+                                      'Error',
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      state.message,
+                                      style: const TextStyle(fontSize: 14),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           );
                         }
@@ -142,15 +154,17 @@ class _SearchPageState extends State<SearchPage> {
                                     color: Colors.grey,
                                   ),
                                   const SizedBox(height: 16),
-                                  Heading(
-                                    text: 'No se encontraron resultados',
-                                    level: HeadingLevel.h3,
+                                  const Text(
+                                    'No se encontraron resultados',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                   const SizedBox(height: 8),
-                                  BodyText(
-                                    text:
-                                        'Intenta con otro término de búsqueda',
-                                    size: BodyTextSize.medium,
+                                  const Text(
+                                    'Intenta con otro término de búsqueda',
+                                    style: TextStyle(fontSize: 16),
                                   ),
                                 ],
                               ),
@@ -160,10 +174,12 @@ class _SearchPageState extends State<SearchPage> {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Heading(
-                                text:
-                                    'Resultados para "$_searchQuery" (${state.products.length})',
-                                level: HeadingLevel.h3,
+                              Text(
+                                'Resultados para "$_searchQuery" (${state.products.length})',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                               const SizedBox(height: 16),
                               GridView.builder(
@@ -198,8 +214,6 @@ class _SearchPageState extends State<SearchPage> {
               );
             },
           ),
-        ),
-      ),
     );
   }
 }

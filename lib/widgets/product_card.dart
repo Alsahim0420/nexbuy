@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pablito_ds/pablito_ds.dart';
 import '../domain/entities/product.dart';
 
 class ProductCard extends StatelessWidget {
@@ -10,57 +9,80 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SimpleCard(
-      onTap: onTap,
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Imagen del producto
-          Stack(
-            children: [
-              AspectRatio(
-                aspectRatio: 1,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(DesignTokens.radiusMD),
-                  child: Image.network(
-                    product.image,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colors.blueGrey[300],
-                        child: const Icon(Icons.image_not_supported),
-                      );
-                    },
+    return Card(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Imagen del producto
+            Stack(
+              children: [
+                AspectRatio(
+                  aspectRatio: 1,
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(8),
+                    ),
+                    child: Image.network(
+                      product.image,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: Colors.blueGrey[300],
+                          child: const Icon(Icons.image_not_supported),
+                        );
+                      },
+                    ),
                   ),
                 ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Chip(
+                    label: Text(
+                      product.category,
+                      style: const TextStyle(fontSize: 10),
+                    ),
+                    backgroundColor: Colors.blue[100],
+                    padding: EdgeInsets.zero,
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8.0, 6.0, 8.0, 4.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    product.title,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      height: 1.2,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '\$${product.price.toStringAsFixed(2)}',
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blue,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
               ),
-              BadgeAtom(
-                label: product.category,
-                variant: BadgeVariant.info,
-                size: BadgeSize.small,
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          BodyText(
-            text: product.title,
-            size: BodyTextSize.small,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          // const SizedBox(height: 4),
-          // BadgeAtom(
-          //   label: product.category,
-          //   variant: BadgeVariant.info,
-          //   size: BadgeSize.small,
-          // ),
-          const SizedBox(height: 4),
-          Heading(
-            text: '\$${product.price.toStringAsFixed(2)}',
-            level: HeadingLevel.h5,
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
