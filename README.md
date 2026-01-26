@@ -4,6 +4,10 @@
 
 NexBuy es una aplicación eCommerce completa desarrollada en Flutter que permite a los usuarios explorar, buscar y comprar productos de manera intuitiva. La aplicación consume datos de la API Fake Store y utiliza Material Design para la interfaz de usuario.
 
+## Demo
+
+![NexBuy Demo](https://res.cloudinary.com/panmecar/image/upload/v1769388822/shopyland/Grabaci%C3%B3n-de-pantalla-2026-01-23-a-la_s_-8.45.49_a.m._x9g0td.gif)
+
 ## Características Principales
 
 - **Página Principal**: Vista general con productos destacados y promociones
