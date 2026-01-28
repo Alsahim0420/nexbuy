@@ -9,35 +9,35 @@ void main() async {
   print('');
 
   // Test 1: Verificar que Logger funciona
-  print('✅ Test 1: Logger funciona');
+  print(' Test 1: Logger funciona');
   Logger.info('Este es un mensaje de información');
   Logger.success('Este es un mensaje de éxito');
   print('');
 
   // Test 2: Verificar que el servicio se crea
-  print('✅ Test 2: Creando servicio...');
+  print(' Test 2: Creando servicio...');
   final service = FakeStoreService();
   print('Servicio creado exitosamente');
   print('');
 
   // Test 3: Intentar obtener productos (puede tardar)
-  print('✅ Test 3: Intentando obtener productos de la API...');
+  print(' Test 3: Intentando obtener productos de la API...');
   print('(Esto puede tardar unos segundos...)');
   print('');
 
   try {
     final result = await service.getProducts();
-    
+
     result.fold(
       // Error
       (error) {
-        print('❌ Error al obtener productos:');
+        print(' Error al obtener productos:');
         print('   Tipo: ${error.runtimeType}');
         print('   Mensaje: ${error.toString()}');
       },
       // Éxito
       (products) {
-        print('✅ ¡Éxito! Se obtuvieron ${products.length} productos');
+        print(' ¡Éxito! Se obtuvieron ${products.length} productos');
         if (products.isNotEmpty) {
           print('');
           print('Primer producto:');
@@ -48,7 +48,7 @@ void main() async {
       },
     );
   } catch (e) {
-    print('❌ Excepción: $e');
+    print(' Excepción: $e');
   }
 
   print('');
